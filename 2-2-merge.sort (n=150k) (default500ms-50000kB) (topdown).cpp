@@ -1,6 +1,5 @@
 #include <iostream>
 #include <climits>
-#include <vector>
 #define MAXN 150000
 
 void NhapMang(int A[], int &N) {
@@ -11,20 +10,23 @@ void NhapMang(int A[], int &N) {
 
 void merge_2_Sorted_subArray(int A[], int l, int middle, int r) {
     if (l >= r) return;
-    std::vector<int> temp;
+    int *temp = new int[r - l + 1];
     int i = l, j = middle + 1;
+    int k = 0;
 
     while (i <= middle && j <= r)
         if (A[i] <= A[j])
-            temp.push_back(A[i++]);
+            temp[k++] = A[i++];
         else
-            temp.push_back(A[j++]);
+            temp[k++] = A[j++];
 
-    while (i <= middle) temp.push_back(A[i++]);
-    while (j <= r) temp.push_back(A[j++]);
+    while (i <= middle) temp[k++] = A[i++];
+    while (j <= r) temp[k++] = A[j++];
 
-    for (int k = 0; k < temp.size(); ++k)
-        A[l + k] = temp[k];
+    for (int i = 0; i < k; ++i)
+        A[l + i] = temp[i];
+
+    delete[] temp;
 }
 
 void MergeSort(int A[], int l, int r) {
