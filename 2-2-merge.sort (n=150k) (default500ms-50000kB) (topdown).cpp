@@ -2,6 +2,8 @@
 #include <climits>
 #define MAXN 150000
 
+int temp[MAXN];
+
 void NhapMang(int A[], int &N) {
     std::cin >> N;
     for (int i = 0; i < N; i++)
@@ -10,9 +12,8 @@ void NhapMang(int A[], int &N) {
 
 void merge_2_Sorted_subArray(int A[], int l, int middle, int r) {
     if (l >= r) return;
-    int *temp = new int[r - l + 1];
     int i = l, j = middle + 1;
-    int k = 0;
+    int k = l;
 
     while (i <= middle && j <= r)
         if (A[i] <= A[j])
@@ -23,10 +24,8 @@ void merge_2_Sorted_subArray(int A[], int l, int middle, int r) {
     while (i <= middle) temp[k++] = A[i++];
     while (j <= r) temp[k++] = A[j++];
 
-    for (int i = 0; i < k; ++i)
-        A[l + i] = temp[i];
-
-    delete[] temp;
+    for (i = l; i <= r; ++i)
+        A[i] = temp[i];
 }
 
 void MergeSort(int A[], int l, int r) {
