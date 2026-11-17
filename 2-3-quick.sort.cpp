@@ -24,6 +24,30 @@ void hoanvi(int &x, int &y){
 
 
 //###INSERT CODE HERE -
+void QuickSort(int A[], int left, int right) {
+    if (left >= right) return;
+    int i = left;
+    int j = right;
+    int pivot = A[left + (right - left) / 2];
+
+    while (i <= j) {
+        while (A[i] < pivot) i++;
+        while (A[j] > pivot) j--;
+
+        if (i <= j) {
+            hoanvi(A[i], A[j]);
+            i++;
+            j--;
+        }
+    }
+
+    QuickSort(A, left, j);
+    QuickSort(A, i, right);    
+}
+
+void SapXepNhanh_ascending(int A[], int N) {
+    if (N > 1) QuickSort(A, 0, N - 1);
+}
 
 int main() {
     int a[MAXN], n;
