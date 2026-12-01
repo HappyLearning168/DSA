@@ -13,6 +13,55 @@ typedef TNODE* TREE;
 
 //###INSERT CODE HERE -
 
+TNODE* CreateNode(int key) {
+	TNODE* node = new TNODE;
+	node->key = key;
+	node->pLeft = NULL;
+	node->pRight = NULL;
+	return node;
+}
+
+void InsertNode(TREE& T, int key) {
+	if (T == NULL) {
+		T = CreateNode(key);
+		return;
+	}
+
+	TNODE* current = T;
+	while (true) {
+		if (key == current->key)
+			return;
+		if (key < current->key) {
+			if (current->pLeft == NULL) {
+				current->pLeft = CreateNode(key);
+				return;
+			}
+			current = current->pLeft;
+		} else {
+			if (current->pRight == NULL) {
+				current->pRight = CreateNode(key);
+				return;
+			}
+			current = current->pRight;
+		}
+	}
+}
+
+void CreateTree(TREE& T) {
+	int key;
+	while (cin >> key && key != -1)
+		InsertNode(T, key);
+}
+
+TNODE* FindMin(TREE T) {
+	if (T == NULL)
+		return NULL;
+	while (T->pLeft != NULL)
+		T = T->pLeft;
+	return T;
+}
+
+
 int main() {
 	TREE T; //hay: TNODE* T;
 	T = NULL; // Khoi tao cay T rong, or: CreateEmptyTree(T)
